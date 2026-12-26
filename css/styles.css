@@ -1,0 +1,643 @@
+@font-face {
+    font-family: "Source Sans 3";
+    src: url("../fonts/source-sans-3-latin-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Source Sans 3";
+    src: url("../fonts/source-sans-3-latin-700.woff2") format("woff2");
+    font-weight: 600 700;
+    font-display: swap;
+}
+
+:root {
+    --bg: #fafafa;
+    --text: #222;
+    --muted: #595959;
+    --link: #006e5c;
+    --card: #fff;
+    --card-border: #f0f0f0;
+    --card-border-hover: #ddd;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-hover: rgba(0, 0, 0, 0.15);
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #14161a;
+        --text: #e8e8e8;
+        --muted: #a8a8a8;
+        --link: #5fcab4;
+        --card: #1e2127;
+        --card-border: #2a2e35;
+        --card-border-hover: #444b55;
+        --shadow: rgba(0, 0, 0, 0.5);
+        --shadow-hover: rgba(0, 0, 0, 0.7);
+    }
+}
+
+body {
+    margin: 0;
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-size: 1.125rem;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--bg);
+}
+
+a {
+    color: var(--link);
+}
+
+:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--card);
+    border-radius: 4px;
+}
+
+.skip-link:focus {
+    top: 0.5rem;
+}
+
+header {
+    padding: 3rem 1.5rem 0;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+}
+
+nav a {
+    margin: 0 0.5rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+section {
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+}
+
+section > p {
+    max-width: 65ch;
+}
+
+h2 {
+    margin: 0 0 1.25rem;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Hero: the map carries the page, so it stays black in light and dark mode */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem max(1.5rem, calc((100% - 1400px) / 2)) 1.5rem max(1.5rem, calc((100% - 1100px) / 2));
+    text-align: left;
+    color: #fff;
+    background: #000;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+}
+
+.hero-text > p {
+    margin: 1.25rem 0;
+    font-size: 1.375rem;
+    line-height: 1.35;
+}
+
+.hero nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+.hero nav a {
+    margin: 0;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: #777;
+    text-underline-offset: 0.3em;
+}
+
+.hero nav a:hover {
+    text-decoration-color: #fff;
+}
+
+.hero :focus-visible {
+    outline-color: #fff;
+}
+
+.hero figure {
+    margin: 0;
+}
+
+.hero figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 7rem);
+    object-fit: contain;
+}
+
+.hero figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+    color: #bbb;
+}
+
+.atlantic {
+    color: #ff7070;
+}
+
+.mediterranean {
+    color: #78d4ff;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.75rem;
+}
+
+.social-links img {
+    display: block;
+    filter: brightness(0) invert(1);
+}
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 2.5rem;
+    }
+}
+
+/* Gallery */
+.maps {
+    columns: 3;
+    column-gap: 1.25rem;
+}
+
+.maps figure {
+    margin: 0 0 1.25rem;
+    break-inside: avoid;
+}
+
+.maps a {
+    display: block;
+    background: #fff;
+}
+
+.maps img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.maps a:hover {
+    outline: 3px solid var(--link);
+}
+
+.maps figcaption {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+.more-maps summary {
+    width: fit-content;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+    color: var(--link);
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    .maps {
+        columns: 2;
+        column-gap: 0.75rem;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .maps a,
+    .project.featured img {
+        filter: brightness(0.88);
+    }
+}
+
+.viewer {
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    padding: 1rem;
+    border: 0;
+    color: #fff;
+    background: #000;
+}
+
+.viewer[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.viewer-media {
+    flex: 1;
+    min-height: 0;
+}
+
+.viewer-media > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.viewer-caption {
+    margin: 0;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.viewer-note {
+    color: #bbb;
+}
+
+.viewer-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.viewer-count {
+    min-width: 4rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.viewer button {
+    padding: 0.5rem 1rem;
+    font: inherit;
+    color: #fff;
+    background: #222;
+    border: 1px solid #777;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.viewer button:hover {
+    background: #444;
+}
+
+.viewer :focus-visible {
+    outline-color: #fff;
+}
+
+/* Projects */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+}
+
+.project {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    line-height: 1.45;
+    text-decoration: none;
+    color: inherit;
+}
+
+.project.featured {
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.project strong {
+    font-size: 1.25rem;
+}
+
+.project:hover strong {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+.project img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.project.featured img {
+    width: 100%;
+    height: auto;
+}
+
+.project .ext,
+.project .stars {
+    color: var(--muted);
+}
+
+.project .stars {
+    display: block;
+}
+
+@media (max-width: 800px) {
+    .projects {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* 404 */
+.not-found {
+    text-align: center;
+    padding: 4rem 1.5rem;
+}
+
+/* Minigames: link buttons in the teal of the games' own icons */
+.games {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.game {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    text-decoration: none;
+    color: #fff;
+    background: #006e5c;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.game:hover {
+    background: #005546;
+    box-shadow: 0 6px 14px var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.game img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.game-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    line-height: 1.4;
+}
+
+.game-text strong {
+    font-size: 1.35rem;
+}
+
+.game-play {
+    padding: 0.35rem 1.1rem;
+    font-weight: 600;
+    color: #006e5c;
+    background: #fff;
+    border-radius: 999px;
+}
+
+/* Quieter on the home page, where the maps come first */
+#minigames .games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#minigames .game {
+    padding: 0;
+    color: inherit;
+    background: none;
+    box-shadow: none;
+    transform: none;
+}
+
+#minigames .game img {
+    padding: 0.5rem;
+    background: #006e5c;
+    border-radius: 14px;
+}
+
+#minigames .game:hover strong {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+#minigames .game-play {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    #minigames .games {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.minigames-page section {
+    max-width: 520px;
+}
+
+@media (max-width: 359px) {
+    .game-play {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game {
+        transition: none;
+    }
+
+    .game:hover {
+        transform: none;
+    }
+}
+
+/* Journey: handheld-game town map */
+.journey {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+@media (max-width: 800px) {
+    .journey {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.town-map {
+    position: relative;
+    max-width: 560px;
+    background: #4a8fe0;
+    cursor: pointer;
+}
+
+.town-map img {
+    display: block;
+    image-rendering: pixelated;
+}
+
+.town-map > img:first-child {
+    width: 100%;
+    height: auto;
+}
+
+.town-map .marker {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 2px solid #222831;
+    transform: translate(-50%, -50%);
+}
+
+.marker.study,
+.place.study summary span::before {
+    background: #f2b632;
+}
+
+.marker.work,
+.place.work summary span::before {
+    background: #e0453a;
+    border-radius: 50%;
+}
+
+.marker.study.work,
+.place.study.work summary span::before {
+    background: linear-gradient(90deg, #f2b632 50%, #e0453a 50%);
+}
+
+.town-map .trainer {
+    position: absolute;
+    z-index: 1;
+    transform: translate(-50%, -100%);
+    transition: left 0.8s linear, top 0.8s linear;
+}
+
+.town-map .trainer[hidden] {
+    display: none;
+}
+
+.places {
+    align-self: start;
+    padding: 0.5rem 0.75rem;
+    font-family: ui-monospace, Consolas, monospace;
+    background: var(--card);
+    border: 4px double var(--muted);
+    border-radius: 8px;
+}
+
+.place summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.place summary::-webkit-details-marker {
+    display: none;
+}
+
+.place summary::before {
+    content: "\25B6" / "";
+    width: 1.5rem;
+    opacity: 0;
+}
+
+.place[open] summary::before,
+.place summary:hover::before {
+    opacity: 1;
+}
+
+.place summary span {
+    margin-left: auto;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.place summary span::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.5rem;
+    border: 2px solid #222831;
+}
+
+.place p {
+    margin: 0 0 0.5rem 1.5rem;
+}
+
+.map-credit {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .town-map .trainer {
+        transition: none;
+    }
+}
